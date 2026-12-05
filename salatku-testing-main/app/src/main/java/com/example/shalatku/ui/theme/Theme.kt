@@ -25,15 +25,19 @@ private val DarkColors = darkColorScheme(
 @Composable
 fun ShalatkuTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Off on purpose: on Android 12+ dynamic colour would replace the SalatKu green with wallpaper colours.
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
         dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+            if (darkTheme) {
+                dynamicDarkColorScheme(context)
+            } else {
+                dynamicLightColorScheme(context)
+            }
         }
+
         darkTheme -> DarkColors
         else -> LightColors
     }
