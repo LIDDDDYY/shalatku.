@@ -1,4 +1,3 @@
-
 package com.example.shalatku
 
 fun getPrayerByName(

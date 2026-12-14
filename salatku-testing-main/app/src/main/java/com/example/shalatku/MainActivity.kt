@@ -136,16 +136,35 @@ fun ShalatKuApp(
             modifier = Modifier.padding(innerPadding)
         ) {
 
+
             composable<Home> {
                 HomeScreen(
                     prayers = uiState.prayers,
                     selectedDay = uiState.selectedDay,
+
                     onSelectDay = { index ->
                         viewModel.onEvent(
                             SalatKuEvent.DaySelected(index)
                         )
                     },
-                    expanded = expanded
+
+                    expanded = expanded,
+
+                    isLoading = uiState.isLoading,
+                    errorMessage = uiState.errorMessage,
+                    reminder = uiState.reminder,
+
+                    onLoad = {
+                        viewModel.loadPrayers()
+                    },
+
+                    onLoadWithError = {
+                        viewModel.loadPrayers(shouldFail = true)
+                    },
+
+                    onCancel = {
+                        viewModel.cancelLoading()
+                    }
                 )
             }
 
